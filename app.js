@@ -54,7 +54,21 @@ function snapTo5(val) { return Math.round(val / 5) * 5; }
 
 function getBasePoint(data) {
   if (!data || data.length === 0) return null;
-  return { ...data[0] };
+  const base = { ...data[0] };
+  // Add base prices for dynamic assets
+  Object.keys(dynamicAssets).forEach(sym => {
+    if (dynamicAssets[sym].dateMap) {
+      // Find the first date in globalData that has data for this dynamic asset
+      for (let i = 0; i < data.length; i++) {
+        const price = dynamicAssets[sym].dateMap[data[i].date];
+        if (price !== undefined && price !== null) {
+          base[sym] = price;
+          break;
+        }
+      }
+    }
+  });
+  return base;
 }
 
 function normVal(record, basePoint, weights, assetKeys) {
@@ -62,8 +76,16 @@ function normVal(record, basePoint, weights, assetKeys) {
   let val = 0;
   for (let i = 0; i < assetKeys.length; i++) {
     const k = assetKeys[i];
-    if (!basePoint[k] || basePoint[k] === 0) continue;
-    val += (weights[i] / 100) * (record[k] / basePoint[k]);
+    // Try static data first, then dynamic
+    let price = record[k];
+    if (price === undefined || price === null) {
+      if (dynamicAssets[k] && dynamicAssets[k].dateMap) {
+        price = dynamicAssets[k].dateMap[record.date];
+      }
+    }
+    const basePrice = basePoint[k];
+    if (!basePrice || basePrice === 0) continue;
+    val += (weights[i] / 100) * (price / basePrice);
   }
   return val;
 }
@@ -468,7 +490,25 @@ function drawPortfolioChart() {
     const key = assets.map(a => a.navKey);
 
     // Compute MDD for label
-    const values = globalData.map(r => normVal(r, base, w, key));
+    const values = globalData.map(r => {
+      let val = 0;
+      for (let i = 0; i < assets.length; i++) {
+        const k = key[i];
+        // Try static data first (from globalData), then dynamic data
+        let price = r[k];
+        if (price === undefined || price === null) {
+          // Try dynamic asset data
+          if (dynamicAssets[k] && dynamicAssets[k].dateMap) {
+            price = dynamicAssets[k].dateMap[r.date];
+          }
+        }
+        const basePrice = base ? base[k] : undefined;
+        if (!basePrice || basePrice === 0) continue;
+        val += (w[i] / 100) * (price / basePrice);
+      }
+      return val;
+    });
+
     const mdd = calcSeriesMDD(values);
     const finalReturn = values.length > 0 ? ((values[values.length-1] - 1) * 100) : 0;
     const mddStr = mdd != null ? mdd.toFixed(1) : '—';
@@ -477,7 +517,7 @@ function drawPortfolioChart() {
     const color = COLORS[fi % COLORS.length];
     datasets.push({
       label: lbl,
-      data: globalData.map(r => ((normVal(r, base, w, key)) - 1) * 100),
+      data: values.map(v => ((v) - 1) * 100),
       borderColor: color,
       borderWidth: 2.5,
       pointRadius: 0,
@@ -512,7 +552,8 @@ function drawPortfolioChart() {
         },
         zoom: {
           zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' },
-          pan: { enabled: true, mode: 'x' }
+          pan: { enabled: true, mode: 'x' },
+          limits: { x: { minRange: 5 } }
         }
       },
       scales: {
@@ -743,10 +784,10 @@ function drawParetoChart() {
   if (!defenseCache) computeDefense();
 
   const paretoPoints = defenseCache.filter(d => d.isPareto).map(d => ({
-    x: d.worstMDD, y: d.ret, label: d.label
+    x: d.ret, y: d.worstMDD, label: d.label
   }));
   const otherPoints = defenseCache.filter(d => !d.isPareto).map(d => ({
-    x: d.worstMDD, y: d.ret, label: d.label
+    x: d.ret, y: d.worstMDD, label: d.label
   }));
 
   paretoChartInstance = new Chart(ctx, {
@@ -782,24 +823,20 @@ function drawParetoChart() {
           callbacks: {
             label: function(ctx) {
               const p = ctx.raw;
-              return p.label + ' → MDD: ' + fmtPct(p.x) + ', 수익: ' + fmtPct(p.y);
+              return p.label + ' → 수익: ' + fmtPct(p.x) + ', MDD: ' + fmtPct(p.y);
             }
           }
         },
-        zoom: {
-          zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' },
-          pan: { enabled: true, mode: 'xy' }
-        }
+        zoom: { zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' }, pan: { enabled: true, mode: 'xy' }, limits: { x: { minRange: 2 }, y: { minRange: 2 } } }
       },
       scales: {
         x: {
-          title: { display: true, text: '최대낙폭 MDD (%)', color: '#888', font: { size: 11 } },
+          title: { display: true, text: '최종 수익률 (%)', color: '#888', font: { size: 11 } },
           ticks: { color: '#666', callback: v => v.toFixed(0) + '%' },
-          grid: { color: 'rgba(255,255,255,0.04)' },
-          reverse: true
+          grid: { color: 'rgba(255,255,255,0.04)' }
         },
         y: {
-          title: { display: true, text: '최종 수익률 (%)', color: '#888', font: { size: 11 } },
+          title: { display: true, text: '최대낙폭 MDD (%)', color: '#888', font: { size: 11 } },
           ticks: { color: '#666', callback: v => v.toFixed(0) + '%' },
           grid: { color: 'rgba(255,255,255,0.04)' }
         }
@@ -900,8 +937,8 @@ function drawRollingChart() {
   const ctx = canvas.getContext('2d');
   if (paretoChartInstance) paretoChartInstance.destroy();
 
-  const paretoPts = data.filter(d=>d.isPareto).map(d=>({x:d.worstMDD,y:d.ret,label:d.label}));
-  const otherPts = data.filter(d=>!d.isPareto).map(d=>({x:d.worstMDD,y:d.ret,label:d.label}));
+  const paretoPts = data.filter(d=>d.isPareto).map(d=>({x:d.ret,y:d.worstMDD,label:d.label}));
+  const otherPts = data.filter(d=>!d.isPareto).map(d=>({x:d.ret,y:d.worstMDD,label:d.label}));
 
   paretoChartInstance = new Chart(ctx, {
     type: 'scatter',
@@ -919,14 +956,14 @@ function drawRollingChart() {
           backgroundColor: 'rgba(30,30,40,0.95)', titleColor: '#eee', bodyColor: '#ccc',
           borderColor: '#444', borderWidth: 1,
           callbacks: {
-            label: ctx => ctx.raw.label + ' → MDD: ' + fmtPct(ctx.raw.x) + ', 수익: ' + fmtPct(ctx.raw.y)
+            label: ctx => ctx.raw.label + ' → 수익: ' + fmtPct(ctx.raw.x) + ', MDD: ' + fmtPct(ctx.raw.y)
           }
         },
         zoom: { zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' }, pan: { enabled: true, mode: 'xy' } }
       },
       scales: {
-        x: { title: { display: true, text: yr + '년 윈도우 평균 MDD (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' }, reverse: true },
-        y: { title: { display: true, text: yr + '년 윈도우 평균 수익률 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
+        x: { title: { display: true, text: yr + '년 윈도우 평균 수익률 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { title: { display: true, text: yr + '년 윈도우 평균 MDD (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
       },
       onClick: (e, elements) => {
         if (elements.length > 0) {
@@ -1103,8 +1140,8 @@ function drawDCAScatter() {
     ? dcaCache.map(d => ({ x: d.x_rb, y: d.y_rb, label: d.label, isPareto: d.isPareto }))
     : dcaCache;
 
-  const paretoPts = data.filter(d=>d.isPareto).map(d=>({x:d.x,y:d.y,label:d.label}));
-  const otherPts = data.filter(d=>!d.isPareto).map(d=>({x:d.x,y:d.y,label:d.label}));
+  const paretoPts = data.filter(d=>d.isPareto).map(d=>({x:d.y,y:d.x,label:d.label}));
+  const otherPts = data.filter(d=>!d.isPareto).map(d=>({x:d.y,y:d.x,label:d.label}));
 
   dcaChartInstance = new Chart(ctx, {
     type: 'scatter',
@@ -1122,14 +1159,14 @@ function drawDCAScatter() {
           backgroundColor: 'rgba(30,30,40,0.95)', titleColor: '#eee', bodyColor: '#ccc',
           borderColor: '#444', borderWidth: 1,
           callbacks: {
-            label: ctx => ctx.raw.label + ' → 최대하락: ' + fmtPct(ctx.raw.x) + ', 수익: ' + fmtPct(ctx.raw.y)
+            label: ctx => ctx.raw.label + ' → 수익: ' + fmtPct(ctx.raw.x) + ', 최대하락: ' + fmtPct(ctx.raw.y)
           }
         },
         zoom: { zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' }, pan: { enabled: true, mode: 'xy' } }
       },
       scales: {
-        x: { title: { display: true, text: '적립 중 최대 하락 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' }, reverse: true },
-        y: { title: { display: true, text: '최종 수익률 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
+        x: { title: { display: true, text: '최종 수익률 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { title: { display: true, text: '적립 중 최대 하락 (%)', color: '#888' }, ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
       },
       onClick: (e, elements) => {
         if (elements.length > 0) {
@@ -1415,7 +1452,22 @@ function drawMobileCharts() {
   const base = getBasePoint(globalData);
   const keys = assets.map(a => a.navKey);
   const labels = globalData.map(r => r.date);
-  const values = globalData.map(r => ((normVal(r, base, w, keys)) - 1) * 100);
+  const values = globalData.map(r => {
+    let val = 0;
+    for (let i = 0; i < assets.length; i++) {
+      const k = keys[i];
+      let price = r[k];
+      if (price === undefined || price === null) {
+        if (dynamicAssets[k] && dynamicAssets[k].dateMap) {
+          price = dynamicAssets[k].dateMap[r.date];
+        }
+      }
+      const basePrice = base ? base[k] : undefined;
+      if (!basePrice || basePrice === 0) continue;
+      val += (w[i] / 100) * (price / basePrice);
+    }
+    return val;
+  });
 
   // Line chart
   const ctxLine = document.getElementById('m-chart-line')?.getContext('2d');
@@ -1423,7 +1475,7 @@ function drawMobileCharts() {
     if (mChartLine) mChartLine.destroy();
     mChartLine = new Chart(ctxLine, {
       type: 'line',
-      data: { labels, datasets: [{ label: '수익률', data: values, borderColor: '#3498db', borderWidth: 2, pointRadius: 0, tension: 0.1 }] },
+      data: { labels, datasets: [{ label: '수익률', data: values.map(v => (v - 1) * 100), borderColor: '#3498db', borderWidth: 2, pointRadius: 0, tension: 0.1 }] },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
@@ -1439,8 +1491,8 @@ function drawMobileCharts() {
   const ctxDef = document.getElementById('m-chart-defense')?.getContext('2d');
   if (ctxDef && defenseCache) {
     if (mChartDefense) mChartDefense.destroy();
-    const paretoPts = defenseCache.filter(d=>d.isPareto).map(d=>({x:d.worstMDD,y:d.ret}));
-    const otherPts = defenseCache.filter(d=>!d.isPareto).map(d=>({x:d.worstMDD,y:d.ret}));
+    const paretoPts = defenseCache.filter(d=>d.isPareto).map(d=>({x:d.ret,y:d.worstMDD}));
+    const otherPts = defenseCache.filter(d=>!d.isPareto).map(d=>({x:d.ret,y:d.worstMDD}));
     mChartDefense = new Chart(ctxDef, {
       type: 'scatter',
       data: {
@@ -1453,7 +1505,7 @@ function drawMobileCharts() {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' }, reverse: true },
+          x: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } },
           y: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
         }
       }
@@ -1478,7 +1530,7 @@ function drawMobileCharts() {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' }, reverse: true },
+          x: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } },
           y: { ticks: { color: '#666', callback: v=>v.toFixed(0)+'%' }, grid: { color: 'rgba(255,255,255,0.04)' } }
         }
       }
