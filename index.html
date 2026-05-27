@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety-First Portfolio Optimizer v2.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== DESKTOP LAYOUT ========== -->
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-icon">🛡</div>
+      <span class="brand-name">Safety-First Portfolio Optimizer</span>
+      <span class="version-badge">v2.4</span>
+    </div>
+    <div class="sync-pill" id="syncPill">
+      <span class="sync-dot"></span>
+      Yahoo Finance 연결됨 · <span id="syncTime">--</span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="ratio-form-container">
+        <!-- Condition Strip -->
+        <div class="condition-strip">
+          <div class="cond-field">
+            <label>목표수익률</label>
+            <input type="number" id="condTargetReturn" value="10" step="1">%
+          </div>
+          <div class="cond-field">
+            <label>최대하락폭</label>
+            <input type="number" id="condMaxDD" value="-15" step="1">%
+          </div>
+          <div class="cond-field">
+            <label>연속년수</label>
+            <input type="number" id="condYears" value="3" step="1">년
+          </div>
+          <button class="btn-add-line" onclick="addLineFromCondition()">＋ 라인 추가</button>
+        </div>
+        <!-- API Ticker Add Box -->
+        <div class="api-add-box">
+          <input type="text" id="tickerInput" placeholder="티커 (예: QQQ, BND, VTI)">
+          <button class="btn-ticker-add" onclick="addTicker()">＋ 추가</button>
+          <button class="btn-api-only" onclick="enterApiOnlyMode()">티커 전용 비교</button>
+        </div>
+        <!-- Forms List -->
+        <div id="forms-list">
+          <!-- Default portfolio form will be injected by JS -->
+        </div>
+      </div>
+
+      <!-- Optimizer Result -->
+      <div id="optimizer-result" class="optimizer-result hidden">
+        <h3>📊 최적 포트폴리오</h3>
+        <div id="optimizer-text"></div>
+      </div>
+
+      <!-- Rolling Portfolio Table -->
+      <div class="section-label">롤링 구간별 성과</div>
+      <div id="rolling-portfolio-table" class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>구간</th><th>수익률</th><th>최대낙폭</th><th>승률</th></tr></thead>
+          <tbody id="rollingTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- MDD Stats Table -->
+      <div class="section-label">주요 하락 구간 (MDD)</div>
+      <div class="stats-container">
+        <div id="mdd-table" class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>자산</th><th>시작일</th><th>저점일</th><th>회복일</th><th>낙폭</th><th>기간</th></tr></thead>
+            <tbody id="mddTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="right-card">
+        <!-- Tab Controls -->
+        <div class="controls">
+          <div class="tab-group">
+            <button class="tab-btn active" data-tab="portfolio" onclick="switchTab('portfolio')">통합 그래프</button>
+            <button class="tab-btn" data-tab="defense" onclick="switchTab('defense')">방어력 중심</button>
+            <button class="tab-btn" data-tab="rolling" onclick="switchTab('rolling')">이동수익률</button>
+            <button class="tab-btn" data-tab="dca" onclick="switchTab('dca')">적립식 투자</button>
+            <button class="tab-btn" data-tab="cashbuffer" onclick="switchTab('cashbuffer')">현금 버퍼</button>
+          </div>
+          <div tab-controls-extra id="tabExtraControls">
+            <button class="btn-zoom-reset" onclick="resetZoom()">줌 초기화</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Chart -->
+        <div id="portfolio-wrapper" class="chart-wrapper">
+          <canvas id="portfolioChart"></canvas>
+        </div>
+
+        <!-- DCA Sub Tabs -->
+        <div id="dca-sub-tab" class="dca-sub-tabs hidden">
+          <button class="sub-tab-btn active" onclick="switchDcaSub('scatter')">포트폴리오 비교</button>
+          <button class="sub-tab-btn" onclick="switchDcaSub('growth')">자산 증감 그래프</button>
+        </div>
+
+        <!-- DCA Chart -->
+        <div id="dca-wrapper" class="chart-wrapper hidden">
+          <canvas id="dcaChart"></canvas>
+        </div>
+        <div id="dca-growth-wrapper" class="chart-wrapper hidden">
+          <canvas id="dcaGrowthChart"></canvas>
+        </div>
+        <div id="dca-drawdown-wrapper" class="chart-wrapper hidden">
+          <canvas id="dcaDrawdownChart"></canvas>
+        </div>
+        <div id="dca-detail-table" class="table-wrap hidden">
+          <table class="data-table">
+            <thead><tr><th>비용</th><th>최종 자산</th><th>수익률</th><th>최대낙폭</th><th>적립금</th></tr></thead>
+            <tbody id="dcaDetailBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Cash Buffer Controls + Charts -->
+        <div id="cashbuffer-wrapper" class="hidden">
+          <div class="cb-controls">
+            <div class="cb-field">
+              <label>현금 유비 비율</label>
+              <input type="range" id="cbCashRatio" min="5" max="40" value="20" step="5" oninput="updateCbLabel()">
+              <span id="cbCashRatioLabel">20%</span>
+            </div>
+            <div class="cb-field">
+              <label>1차 추가투입 낙폭</label>
+              <input type="number" id="cbTrigger1" value="-15" step="5">%
+            </div>
+            <div class="cb-field">
+              <label>2차 추가투입 낙폭</label>
+              <input type="number" id="cbTrigger2" value="-25" step="5">%
+            </div>
+            <button class="btn-apply" onclick="applyCashBuffer()">적용 / 재계산</button>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="cbChart"></canvas>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="cbDrawdownChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Pareto Chart (Defense / Rolling) -->
+        <div id="pareto-wrapper" class="chart-wrapper hidden">
+          <canvas id="paretoChart"></canvas>
+        </div>
+        <div id="rolling-year-slider-wrap" class="year-slider-wrap hidden">
+          <label>분석 연수: <span id="rollingYearLabel">3년</span></label>
+          <input type="range" id="rollingYearSlider" min="1" max="7" value="3" step="1" oninput="updateRollingYear()">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MOBILE LAYOUT ========== -->
+<div class="mobile-wrapper" id="mobileWrapper" style="display:none">
+  <div class="m-header">
+    <div class="brand">
+      <span class="logo-icon">🛡</span>
+      <span class="brand-name-small">Safety-First Optimizer</span>
+    </div>
+    <div class="m-settings" onclick="toggleMobilePanel()">⚙</div>
+  </div>
+  <div class="m-sync-pill">
+    <span class="sync-dot"></span> 더미 데이터 · 100건
+  </div>
+  <div class="m-tabs">
+    <button class="m-tab-btn active" onclick="switchMobileTab('portfolio')">통합 그래프</button>
+    <button class="m-tab-btn" onclick="switchMobileTab('defense')">방어력</button>
+    <button class="m-tab-btn" onclick="switchMobileTab('rolling')">이동수익률</button>
+    <button class="m-tab-btn" onclick="switchMobileTab('dca')">적립식</button>
+  </div>
+  <div class="m-content">
+    <div class="m-chart-card">
+      <div class="m-chart-title">수익률 곡선</div>
+      <canvas id="m-chart-line" height="200"></canvas>
+    </div>
+    <div class="m-chart-card">
+      <div class="m-chart-title">방어력 분석</div>
+      <canvas id="m-chart-defense" height="200"></canvas>
+    </div>
+    <div class="m-kpi-strip" id="mKpiStrip">
+      <div class="kpi-item"><span class="kpi-label">연평균</span><span class="kpi-val" id="kpiCagr">--</span></div>
+      <div class="kpi-item"><span class="kpi-label">최악 MDD</span><span class="kpi-val" id="kpiMdd">--</span></div>
+      <div class="kpi-item"><span class="kpi-label">최종 수익</span><span class="kpi-val" id="kpiReturn">--</span></div>
+      <div class="kpi-item"><span class="kpi-label">파레토</span><span class="kpi-val" id="kpiPareto">--</span></div>
+    </div>
+    <div class="m-card">
+      <h4>자산 배분</h4>
+      <div id="mSliders"></div>
+      <div class="m-form-footer">
+        <span id="mTotal" class="total-ok">합계: 100%</span>
+        <button class="btn-primary" onclick="confirmMobileRatio()">확인</button>
+      </div>
+    </div>
+    <div class="m-card m-opt-card">
+      <h4>최적 포트폴리오</h4>
+      <div id="mOptimizerResult"></div>
+    </div>
+    <div class="m-card m-mdd-section">
+      <h4>주요 하락 구간</h4>
+      <canvas id="m-chart-rolling" height="160"></canvas>
+    </div>
+    <div class="m-card">
+      <h4>적립식 시뮬레이션</h4>
+      <canvas id="m-chart-dca" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

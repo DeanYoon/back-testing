@@ -1,0 +1,1004 @@
+{
+  "intersection_data": [
+    {
+      "date": "2024-01-02",
+      "emaxis_nav": 15000,
+      "ifree_nav": 20000,
+      "schd_close": 75,
+      "spy_close": 470,
+      "qqq_close": 400,
+      "gld_close": 185,
+      "kospi_close": 2500
+    },
+    {
+      "date": "2024-01-03",
+      "emaxis_nav": 14982.71,
+      "ifree_nav": 19928.22,
+      "schd_close": 76.71,
+      "spy_close": 470.29,
+      "qqq_close": 393.8,
+      "gld_close": 186.67,
+      "kospi_close": 2475.07
+    },
+    {
+      "date": "2024-01-04",
+      "emaxis_nav": 14961.99,
+      "ifree_nav": 20245.69,
+      "schd_close": 76.7,
+      "spy_close": 478.97,
+      "qqq_close": 396.68,
+      "gld_close": 186.02,
+      "kospi_close": 2513.77
+    },
+    {
+      "date": "2024-01-05",
+      "emaxis_nav": 14948.67,
+      "ifree_nav": 20269.0,
+      "schd_close": 78.76,
+      "spy_close": 483.49,
+      "qqq_close": 393.43,
+      "gld_close": 186.46,
+      "kospi_close": 2508.28
+    },
+    {
+      "date": "2024-01-08",
+      "emaxis_nav": 15032.62,
+      "ifree_nav": 20164.36,
+      "schd_close": 78.34,
+      "spy_close": 488.49,
+      "qqq_close": 388.7,
+      "gld_close": 185.79,
+      "kospi_close": 2490.97
+    },
+    {
+      "date": "2024-01-09",
+      "emaxis_nav": 15017.28,
+      "ifree_nav": 19936.82,
+      "schd_close": 78.67,
+      "spy_close": 485.01,
+      "qqq_close": 385.42,
+      "gld_close": 185.93,
+      "kospi_close": 2545.39
+    },
+    {
+      "date": "2024-01-10",
+      "emaxis_nav": 14837.39,
+      "ifree_nav": 19906.71,
+      "schd_close": 78.21,
+      "spy_close": 488.26,
+      "qqq_close": 386.66,
+      "gld_close": 185.71,
+      "kospi_close": 2548.94
+    },
+    {
+      "date": "2024-01-11",
+      "emaxis_nav": 14876.84,
+      "ifree_nav": 20190.05,
+      "schd_close": 77.56,
+      "spy_close": 482.7,
+      "qqq_close": 376.0,
+      "gld_close": 185.5,
+      "kospi_close": 2580.38
+    },
+    {
+      "date": "2024-01-12",
+      "emaxis_nav": 14845.02,
+      "ifree_nav": 20354.88,
+      "schd_close": 77.62,
+      "spy_close": 484.21,
+      "qqq_close": 377.76,
+      "gld_close": 184.18,
+      "kospi_close": 2599.37
+    },
+    {
+      "date": "2024-01-15",
+      "emaxis_nav": 14819.25,
+      "ifree_nav": 20495.1,
+      "schd_close": 77.36,
+      "spy_close": 486.24,
+      "qqq_close": 378.61,
+      "gld_close": 185.21,
+      "kospi_close": 2560.05
+    },
+    {
+      "date": "2024-01-16",
+      "emaxis_nav": 14832.99,
+      "ifree_nav": 20008.16,
+      "schd_close": 77.55,
+      "spy_close": 482.51,
+      "qqq_close": 375.73,
+      "gld_close": 187.04,
+      "kospi_close": 2562.83
+    },
+    {
+      "date": "2024-01-17",
+      "emaxis_nav": 14860.56,
+      "ifree_nav": 20150.41,
+      "schd_close": 75.59,
+      "spy_close": 492.16,
+      "qqq_close": 380.79,
+      "gld_close": 187.36,
+      "kospi_close": 2550.71
+    },
+    {
+      "date": "2024-01-18",
+      "emaxis_nav": 14998.89,
+      "ifree_nav": 20262.42,
+      "schd_close": 77.41,
+      "spy_close": 494.95,
+      "qqq_close": 383.82,
+      "gld_close": 188.32,
+      "kospi_close": 2519.91
+    },
+    {
+      "date": "2024-01-19",
+      "emaxis_nav": 15077.68,
+      "ifree_nav": 20150.99,
+      "schd_close": 77.25,
+      "spy_close": 485.53,
+      "qqq_close": 380.79,
+      "gld_close": 189.42,
+      "kospi_close": 2479.73
+    },
+    {
+      "date": "2024-01-22",
+      "emaxis_nav": 15091.01,
+      "ifree_nav": 20024.57,
+      "schd_close": 78.87,
+      "spy_close": 488.21,
+      "qqq_close": 377.47,
+      "gld_close": 190.65,
+      "kospi_close": 2482.01
+    },
+    {
+      "date": "2024-01-23",
+      "emaxis_nav": 15001.87,
+      "ifree_nav": 20024.11,
+      "schd_close": 77.92,
+      "spy_close": 486.22,
+      "qqq_close": 380.88,
+      "gld_close": 191.05,
+      "kospi_close": 2495.2
+    },
+    {
+      "date": "2024-01-24",
+      "emaxis_nav": 14880.1,
+      "ifree_nav": 20369.5,
+      "schd_close": 78.19,
+      "spy_close": 486.23,
+      "qqq_close": 373.37,
+      "gld_close": 191.33,
+      "kospi_close": 2503.97
+    },
+    {
+      "date": "2024-01-25",
+      "emaxis_nav": 14909.42,
+      "ifree_nav": 20154.58,
+      "schd_close": 81.16,
+      "spy_close": 488.49,
+      "qqq_close": 371.76,
+      "gld_close": 192.49,
+      "kospi_close": 2497.08
+    },
+    {
+      "date": "2024-01-26",
+      "emaxis_nav": 15065.8,
+      "ifree_nav": 20068.36,
+      "schd_close": 80.31,
+      "spy_close": 490.4,
+      "qqq_close": 368.71,
+      "gld_close": 192.58,
+      "kospi_close": 2479.13
+    },
+    {
+      "date": "2024-01-29",
+      "emaxis_nav": 15070.82,
+      "ifree_nav": 20341.65,
+      "schd_close": 78.87,
+      "spy_close": 480.4,
+      "qqq_close": 369.04,
+      "gld_close": 191.27,
+      "kospi_close": 2457.11
+    },
+    {
+      "date": "2024-01-30",
+      "emaxis_nav": 15058.0,
+      "ifree_nav": 20250.9,
+      "schd_close": 78.35,
+      "spy_close": 474.84,
+      "qqq_close": 370.05,
+      "gld_close": 191.3,
+      "kospi_close": 2444.83
+    },
+    {
+      "date": "2024-01-31",
+      "emaxis_nav": 15122.06,
+      "ifree_nav": 20177.14,
+      "schd_close": 78.79,
+      "spy_close": 478.51,
+      "qqq_close": 370.23,
+      "gld_close": 188.77,
+      "kospi_close": 2422.1
+    },
+    {
+      "date": "2024-02-01",
+      "emaxis_nav": 14946.22,
+      "ifree_nav": 20196.87,
+      "schd_close": 79.45,
+      "spy_close": 484.74,
+      "qqq_close": 375.69,
+      "gld_close": 188.76,
+      "kospi_close": 2417.67
+    },
+    {
+      "date": "2024-02-02",
+      "emaxis_nav": 14908.88,
+      "ifree_nav": 19946.17,
+      "schd_close": 80.68,
+      "spy_close": 493.97,
+      "qqq_close": 376.8,
+      "gld_close": 189.31,
+      "kospi_close": 2417.17
+    },
+    {
+      "date": "2024-02-05",
+      "emaxis_nav": 14967.37,
+      "ifree_nav": 19990.04,
+      "schd_close": 80.43,
+      "spy_close": 502.88,
+      "qqq_close": 375.26,
+      "gld_close": 190.95,
+      "kospi_close": 2397.68
+    },
+    {
+      "date": "2024-02-06",
+      "emaxis_nav": 15071.95,
+      "ifree_nav": 19748.24,
+      "schd_close": 78.88,
+      "spy_close": 492.54,
+      "qqq_close": 369.35,
+      "gld_close": 191.15,
+      "kospi_close": 2392.67
+    },
+    {
+      "date": "2024-02-07",
+      "emaxis_nav": 15042.94,
+      "ifree_nav": 19923.05,
+      "schd_close": 78.47,
+      "spy_close": 496.33,
+      "qqq_close": 372.82,
+      "gld_close": 192.39,
+      "kospi_close": 2376.3
+    },
+    {
+      "date": "2024-02-08",
+      "emaxis_nav": 15088.26,
+      "ifree_nav": 19923.68,
+      "schd_close": 79.64,
+      "spy_close": 486.82,
+      "qqq_close": 375.38,
+      "gld_close": 192.39,
+      "kospi_close": 2376.2
+    },
+    {
+      "date": "2024-02-09",
+      "emaxis_nav": 15118.22,
+      "ifree_nav": 20378.62,
+      "schd_close": 80.09,
+      "spy_close": 494.68,
+      "qqq_close": 382.46,
+      "gld_close": 191.01,
+      "kospi_close": 2387.04
+    },
+    {
+      "date": "2024-02-12",
+      "emaxis_nav": 15212.84,
+      "ifree_nav": 20435.85,
+      "schd_close": 78.21,
+      "spy_close": 495.93,
+      "qqq_close": 378.74,
+      "gld_close": 189.12,
+      "kospi_close": 2390.87
+    },
+    {
+      "date": "2024-02-13",
+      "emaxis_nav": 15077.36,
+      "ifree_nav": 20714.94,
+      "schd_close": 78.18,
+      "spy_close": 490.27,
+      "qqq_close": 378.87,
+      "gld_close": 187.84,
+      "kospi_close": 2401.03
+    },
+    {
+      "date": "2024-02-14",
+      "emaxis_nav": 15145.9,
+      "ifree_nav": 20444.97,
+      "schd_close": 79.49,
+      "spy_close": 500.12,
+      "qqq_close": 378.58,
+      "gld_close": 186.04,
+      "kospi_close": 2365.33
+    },
+    {
+      "date": "2024-02-15",
+      "emaxis_nav": 14962.39,
+      "ifree_nav": 20420.0,
+      "schd_close": 81.52,
+      "spy_close": 503.34,
+      "qqq_close": 378.15,
+      "gld_close": 186.87,
+      "kospi_close": 2357.27
+    },
+    {
+      "date": "2024-02-16",
+      "emaxis_nav": 14648.78,
+      "ifree_nav": 20485.99,
+      "schd_close": 82.07,
+      "spy_close": 493.82,
+      "qqq_close": 378.2,
+      "gld_close": 186.6,
+      "kospi_close": 2363.14
+    },
+    {
+      "date": "2024-02-19",
+      "emaxis_nav": 14577.66,
+      "ifree_nav": 20843.62,
+      "schd_close": 82.37,
+      "spy_close": 495.27,
+      "qqq_close": 369.77,
+      "gld_close": 187.34,
+      "kospi_close": 2376.78
+    },
+    {
+      "date": "2024-02-20",
+      "emaxis_nav": 14470.86,
+      "ifree_nav": 20493.26,
+      "schd_close": 81.14,
+      "spy_close": 491.65,
+      "qqq_close": 373.74,
+      "gld_close": 187.44,
+      "kospi_close": 2342.6
+    },
+    {
+      "date": "2024-02-21",
+      "emaxis_nav": 14572.27,
+      "ifree_nav": 20696.27,
+      "schd_close": 80.32,
+      "spy_close": 492.2,
+      "qqq_close": 376.91,
+      "gld_close": 188.81,
+      "kospi_close": 2345.96
+    },
+    {
+      "date": "2024-02-22",
+      "emaxis_nav": 14649.71,
+      "ifree_nav": 20818.66,
+      "schd_close": 80.37,
+      "spy_close": 489.91,
+      "qqq_close": 382.45,
+      "gld_close": 190.21,
+      "kospi_close": 2371.43
+    },
+    {
+      "date": "2024-02-23",
+      "emaxis_nav": 14506.84,
+      "ifree_nav": 21137.92,
+      "schd_close": 80.86,
+      "spy_close": 496.64,
+      "qqq_close": 393.63,
+      "gld_close": 189.35,
+      "kospi_close": 2367.62
+    },
+    {
+      "date": "2024-02-26",
+      "emaxis_nav": 14605.18,
+      "ifree_nav": 21288.5,
+      "schd_close": 81.42,
+      "spy_close": 489.57,
+      "qqq_close": 392.0,
+      "gld_close": 188.99,
+      "kospi_close": 2365.6
+    },
+    {
+      "date": "2024-02-27",
+      "emaxis_nav": 14488.08,
+      "ifree_nav": 21299.59,
+      "schd_close": 80.95,
+      "spy_close": 491.12,
+      "qqq_close": 391.82,
+      "gld_close": 188.29,
+      "kospi_close": 2375.19
+    },
+    {
+      "date": "2024-02-28",
+      "emaxis_nav": 14478.08,
+      "ifree_nav": 21188.48,
+      "schd_close": 79.83,
+      "spy_close": 500.03,
+      "qqq_close": 391.87,
+      "gld_close": 186.15,
+      "kospi_close": 2380.47
+    },
+    {
+      "date": "2024-02-29",
+      "emaxis_nav": 14444.04,
+      "ifree_nav": 20924.01,
+      "schd_close": 79.08,
+      "spy_close": 495.89,
+      "qqq_close": 401.76,
+      "gld_close": 187.03,
+      "kospi_close": 2394.92
+    },
+    {
+      "date": "2024-03-01",
+      "emaxis_nav": 14457.26,
+      "ifree_nav": 20964.9,
+      "schd_close": 77.98,
+      "spy_close": 496.93,
+      "qqq_close": 392.72,
+      "gld_close": 188.59,
+      "kospi_close": 2396.48
+    },
+    {
+      "date": "2024-03-04",
+      "emaxis_nav": 14551.94,
+      "ifree_nav": 20924.71,
+      "schd_close": 78.58,
+      "spy_close": 497.93,
+      "qqq_close": 395.2,
+      "gld_close": 188.58,
+      "kospi_close": 2399.77
+    },
+    {
+      "date": "2024-03-05",
+      "emaxis_nav": 14626.26,
+      "ifree_nav": 21347.45,
+      "schd_close": 76.4,
+      "spy_close": 494.5,
+      "qqq_close": 387.64,
+      "gld_close": 187.93,
+      "kospi_close": 2382.87
+    },
+    {
+      "date": "2024-03-06",
+      "emaxis_nav": 14667.2,
+      "ifree_nav": 21217.01,
+      "schd_close": 76.09,
+      "spy_close": 497.7,
+      "qqq_close": 374.63,
+      "gld_close": 189.37,
+      "kospi_close": 2379.21
+    },
+    {
+      "date": "2024-03-07",
+      "emaxis_nav": 14743.46,
+      "ifree_nav": 21284.99,
+      "schd_close": 76.5,
+      "spy_close": 498.18,
+      "qqq_close": 364.79,
+      "gld_close": 186.26,
+      "kospi_close": 2406.04
+    },
+    {
+      "date": "2024-03-08",
+      "emaxis_nav": 14799.9,
+      "ifree_nav": 20951.03,
+      "schd_close": 77.9,
+      "spy_close": 493.48,
+      "qqq_close": 358.24,
+      "gld_close": 186.49,
+      "kospi_close": 2401.62
+    },
+    {
+      "date": "2024-03-11",
+      "emaxis_nav": 14725.67,
+      "ifree_nav": 20868.18,
+      "schd_close": 77.97,
+      "spy_close": 502.18,
+      "qqq_close": 363.22,
+      "gld_close": 186.68,
+      "kospi_close": 2397.98
+    },
+    {
+      "date": "2024-03-12",
+      "emaxis_nav": 14641.16,
+      "ifree_nav": 20922.68,
+      "schd_close": 78.91,
+      "spy_close": 506.16,
+      "qqq_close": 359.12,
+      "gld_close": 185.93,
+      "kospi_close": 2387.37
+    },
+    {
+      "date": "2024-03-13",
+      "emaxis_nav": 14586.11,
+      "ifree_nav": 21095.07,
+      "schd_close": 78.53,
+      "spy_close": 505.31,
+      "qqq_close": 358.06,
+      "gld_close": 187.74,
+      "kospi_close": 2404.28
+    },
+    {
+      "date": "2024-03-14",
+      "emaxis_nav": 14644.38,
+      "ifree_nav": 21400.55,
+      "schd_close": 77.83,
+      "spy_close": 502.09,
+      "qqq_close": 352.64,
+      "gld_close": 189.02,
+      "kospi_close": 2385.79
+    },
+    {
+      "date": "2024-03-15",
+      "emaxis_nav": 14615.08,
+      "ifree_nav": 21391.1,
+      "schd_close": 77.2,
+      "spy_close": 498.15,
+      "qqq_close": 355.44,
+      "gld_close": 188.67,
+      "kospi_close": 2405.34
+    },
+    {
+      "date": "2024-03-18",
+      "emaxis_nav": 14888.18,
+      "ifree_nav": 21152.11,
+      "schd_close": 78.61,
+      "spy_close": 504.28,
+      "qqq_close": 350.35,
+      "gld_close": 188.56,
+      "kospi_close": 2385.06
+    },
+    {
+      "date": "2024-03-19",
+      "emaxis_nav": 14790.6,
+      "ifree_nav": 21248.96,
+      "schd_close": 79.55,
+      "spy_close": 503.54,
+      "qqq_close": 356.35,
+      "gld_close": 188.05,
+      "kospi_close": 2362.35
+    },
+    {
+      "date": "2024-03-20",
+      "emaxis_nav": 14660.58,
+      "ifree_nav": 21358.81,
+      "schd_close": 80.02,
+      "spy_close": 505.85,
+      "qqq_close": 351.75,
+      "gld_close": 187.38,
+      "kospi_close": 2366.73
+    },
+    {
+      "date": "2024-03-21",
+      "emaxis_nav": 14750.71,
+      "ifree_nav": 21463.82,
+      "schd_close": 83.22,
+      "spy_close": 504.92,
+      "qqq_close": 348.25,
+      "gld_close": 185.66,
+      "kospi_close": 2369.5
+    },
+    {
+      "date": "2024-03-22",
+      "emaxis_nav": 14918.5,
+      "ifree_nav": 21313.51,
+      "schd_close": 83.19,
+      "spy_close": 508.03,
+      "qqq_close": 348.81,
+      "gld_close": 187.45,
+      "kospi_close": 2375.85
+    },
+    {
+      "date": "2024-03-25",
+      "emaxis_nav": 14978.85,
+      "ifree_nav": 21555.07,
+      "schd_close": 83.81,
+      "spy_close": 507.44,
+      "qqq_close": 348.92,
+      "gld_close": 188.8,
+      "kospi_close": 2398.57
+    },
+    {
+      "date": "2024-03-26",
+      "emaxis_nav": 15079.01,
+      "ifree_nav": 21574.02,
+      "schd_close": 84.12,
+      "spy_close": 511.32,
+      "qqq_close": 355.38,
+      "gld_close": 189.85,
+      "kospi_close": 2389.67
+    },
+    {
+      "date": "2024-03-27",
+      "emaxis_nav": 15251.07,
+      "ifree_nav": 21725.0,
+      "schd_close": 83.9,
+      "spy_close": 510.38,
+      "qqq_close": 355.94,
+      "gld_close": 188.4,
+      "kospi_close": 2399.2
+    },
+    {
+      "date": "2024-03-28",
+      "emaxis_nav": 15239.6,
+      "ifree_nav": 22001.79,
+      "schd_close": 86.23,
+      "spy_close": 514.61,
+      "qqq_close": 350.35,
+      "gld_close": 191.14,
+      "kospi_close": 2379.55
+    },
+    {
+      "date": "2024-03-29",
+      "emaxis_nav": 15066.12,
+      "ifree_nav": 22135.84,
+      "schd_close": 87.79,
+      "spy_close": 518.07,
+      "qqq_close": 347.8,
+      "gld_close": 193.79,
+      "kospi_close": 2406.52
+    },
+    {
+      "date": "2024-04-01",
+      "emaxis_nav": 15001.99,
+      "ifree_nav": 22199.26,
+      "schd_close": 86.32,
+      "spy_close": 517.47,
+      "qqq_close": 345.21,
+      "gld_close": 194.05,
+      "kospi_close": 2420.22
+    },
+    {
+      "date": "2024-04-02",
+      "emaxis_nav": 15116.35,
+      "ifree_nav": 22677.16,
+      "schd_close": 85.91,
+      "spy_close": 513.02,
+      "qqq_close": 348.46,
+      "gld_close": 192.82,
+      "kospi_close": 2431.91
+    },
+    {
+      "date": "2024-04-03",
+      "emaxis_nav": 14941.76,
+      "ifree_nav": 22732.42,
+      "schd_close": 86.35,
+      "spy_close": 508.2,
+      "qqq_close": 350.2,
+      "gld_close": 191.65,
+      "kospi_close": 2436.02
+    },
+    {
+      "date": "2024-04-04",
+      "emaxis_nav": 14945.77,
+      "ifree_nav": 22665.14,
+      "schd_close": 87.16,
+      "spy_close": 504.44,
+      "qqq_close": 349.66,
+      "gld_close": 192.21,
+      "kospi_close": 2418.8
+    },
+    {
+      "date": "2024-04-05",
+      "emaxis_nav": 14976.05,
+      "ifree_nav": 22690.52,
+      "schd_close": 85.75,
+      "spy_close": 499.47,
+      "qqq_close": 353.61,
+      "gld_close": 190.98,
+      "kospi_close": 2411.67
+    },
+    {
+      "date": "2024-04-08",
+      "emaxis_nav": 14938.24,
+      "ifree_nav": 23026.97,
+      "schd_close": 83.43,
+      "spy_close": 503.79,
+      "qqq_close": 351.18,
+      "gld_close": 190.93,
+      "kospi_close": 2422.56
+    },
+    {
+      "date": "2024-04-09",
+      "emaxis_nav": 15024.72,
+      "ifree_nav": 23054.31,
+      "schd_close": 81.52,
+      "spy_close": 503.56,
+      "qqq_close": 350.56,
+      "gld_close": 192.38,
+      "kospi_close": 2422.14
+    },
+    {
+      "date": "2024-04-10",
+      "emaxis_nav": 15094.53,
+      "ifree_nav": 23174.05,
+      "schd_close": 81.45,
+      "spy_close": 511.47,
+      "qqq_close": 351.38,
+      "gld_close": 190.35,
+      "kospi_close": 2424.84
+    },
+    {
+      "date": "2024-04-11",
+      "emaxis_nav": 15374.85,
+      "ifree_nav": 23451.15,
+      "schd_close": 81.35,
+      "spy_close": 523.13,
+      "qqq_close": 358.36,
+      "gld_close": 193.02,
+      "kospi_close": 2395.16
+    },
+    {
+      "date": "2024-04-12",
+      "emaxis_nav": 15451.11,
+      "ifree_nav": 23330.88,
+      "schd_close": 81.69,
+      "spy_close": 523.26,
+      "qqq_close": 357.9,
+      "gld_close": 195.14,
+      "kospi_close": 2399.06
+    },
+    {
+      "date": "2024-04-15",
+      "emaxis_nav": 15375.78,
+      "ifree_nav": 22928.06,
+      "schd_close": 80.94,
+      "spy_close": 515.16,
+      "qqq_close": 356.27,
+      "gld_close": 193.45,
+      "kospi_close": 2384.12
+    },
+    {
+      "date": "2024-04-16",
+      "emaxis_nav": 15306.68,
+      "ifree_nav": 22996.71,
+      "schd_close": 79.75,
+      "spy_close": 513.19,
+      "qqq_close": 351.43,
+      "gld_close": 191.54,
+      "kospi_close": 2360.87
+    },
+    {
+      "date": "2024-04-17",
+      "emaxis_nav": 15204.85,
+      "ifree_nav": 23049.54,
+      "schd_close": 77.81,
+      "spy_close": 512.8,
+      "qqq_close": 354.56,
+      "gld_close": 191.16,
+      "kospi_close": 2357.58
+    },
+    {
+      "date": "2024-04-18",
+      "emaxis_nav": 15320.68,
+      "ifree_nav": 22909.4,
+      "schd_close": 78.12,
+      "spy_close": 505.17,
+      "qqq_close": 351.85,
+      "gld_close": 189.78,
+      "kospi_close": 2318.19
+    },
+    {
+      "date": "2024-04-19",
+      "emaxis_nav": 15251.21,
+      "ifree_nav": 23108.96,
+      "schd_close": 78.47,
+      "spy_close": 503.9,
+      "qqq_close": 353.42,
+      "gld_close": 189.43,
+      "kospi_close": 2332.76
+    },
+    {
+      "date": "2024-04-22",
+      "emaxis_nav": 15242.64,
+      "ifree_nav": 23249.36,
+      "schd_close": 79.41,
+      "spy_close": 505.35,
+      "qqq_close": 344.68,
+      "gld_close": 186.01,
+      "kospi_close": 2350.65
+    },
+    {
+      "date": "2024-04-23",
+      "emaxis_nav": 15334.01,
+      "ifree_nav": 23018.03,
+      "schd_close": 80.16,
+      "spy_close": 503.03,
+      "qqq_close": 349.35,
+      "gld_close": 185.71,
+      "kospi_close": 2349.52
+    },
+    {
+      "date": "2024-04-24",
+      "emaxis_nav": 15245.26,
+      "ifree_nav": 23137.31,
+      "schd_close": 79.98,
+      "spy_close": 499.16,
+      "qqq_close": 343.3,
+      "gld_close": 188.05,
+      "kospi_close": 2328.51
+    },
+    {
+      "date": "2024-04-25",
+      "emaxis_nav": 15209.44,
+      "ifree_nav": 23091.94,
+      "schd_close": 81.27,
+      "spy_close": 495.37,
+      "qqq_close": 339.83,
+      "gld_close": 186.58,
+      "kospi_close": 2308.7
+    },
+    {
+      "date": "2024-04-26",
+      "emaxis_nav": 14985.4,
+      "ifree_nav": 22749.48,
+      "schd_close": 81.14,
+      "spy_close": 504.22,
+      "qqq_close": 344.51,
+      "gld_close": 186.22,
+      "kospi_close": 2305.56
+    },
+    {
+      "date": "2024-04-29",
+      "emaxis_nav": 14855.63,
+      "ifree_nav": 22852.52,
+      "schd_close": 80.5,
+      "spy_close": 503.42,
+      "qqq_close": 338.53,
+      "gld_close": 184.28,
+      "kospi_close": 2255.27
+    },
+    {
+      "date": "2024-04-30",
+      "emaxis_nav": 14788.16,
+      "ifree_nav": 22842.19,
+      "schd_close": 80.0,
+      "spy_close": 499.24,
+      "qqq_close": 338.18,
+      "gld_close": 185.1,
+      "kospi_close": 2258.93
+    },
+    {
+      "date": "2024-05-01",
+      "emaxis_nav": 14837.35,
+      "ifree_nav": 22671.95,
+      "schd_close": 79.44,
+      "spy_close": 497.38,
+      "qqq_close": 338.51,
+      "gld_close": 184.81,
+      "kospi_close": 2272.44
+    },
+    {
+      "date": "2024-05-02",
+      "emaxis_nav": 14979.02,
+      "ifree_nav": 22790.51,
+      "schd_close": 77.38,
+      "spy_close": 502.13,
+      "qqq_close": 334.12,
+      "gld_close": 187.32,
+      "kospi_close": 2266.06
+    },
+    {
+      "date": "2024-05-03",
+      "emaxis_nav": 14976.81,
+      "ifree_nav": 22901.75,
+      "schd_close": 77.53,
+      "spy_close": 498.69,
+      "qqq_close": 339.95,
+      "gld_close": 187.59,
+      "kospi_close": 2255.98
+    },
+    {
+      "date": "2024-05-06",
+      "emaxis_nav": 15008.13,
+      "ifree_nav": 22769.48,
+      "schd_close": 77.76,
+      "spy_close": 501.09,
+      "qqq_close": 346.57,
+      "gld_close": 187.1,
+      "kospi_close": 2259.67
+    },
+    {
+      "date": "2024-05-07",
+      "emaxis_nav": 15028.3,
+      "ifree_nav": 22860.64,
+      "schd_close": 77.42,
+      "spy_close": 504.74,
+      "qqq_close": 337.69,
+      "gld_close": 187.82,
+      "kospi_close": 2266.8
+    },
+    {
+      "date": "2024-05-08",
+      "emaxis_nav": 15158.71,
+      "ifree_nav": 23092.69,
+      "schd_close": 76.76,
+      "spy_close": 508.52,
+      "qqq_close": 331.33,
+      "gld_close": 187.15,
+      "kospi_close": 2289.12
+    },
+    {
+      "date": "2024-05-09",
+      "emaxis_nav": 15267.05,
+      "ifree_nav": 22928.12,
+      "schd_close": 77.1,
+      "spy_close": 515.64,
+      "qqq_close": 334.81,
+      "gld_close": 185.4,
+      "kospi_close": 2289.5
+    },
+    {
+      "date": "2024-05-10",
+      "emaxis_nav": 15300.48,
+      "ifree_nav": 23015.45,
+      "schd_close": 78.69,
+      "spy_close": 512.8,
+      "qqq_close": 329.14,
+      "gld_close": 185.79,
+      "kospi_close": 2275.29
+    },
+    {
+      "date": "2024-05-13",
+      "emaxis_nav": 15176.74,
+      "ifree_nav": 23016.08,
+      "schd_close": 78.73,
+      "spy_close": 518.61,
+      "qqq_close": 327.48,
+      "gld_close": 185.56,
+      "kospi_close": 2265.84
+    },
+    {
+      "date": "2024-05-14",
+      "emaxis_nav": 15286.42,
+      "ifree_nav": 23537.63,
+      "schd_close": 78.25,
+      "spy_close": 514.5,
+      "qqq_close": 328.03,
+      "gld_close": 185.78,
+      "kospi_close": 2269.55
+    },
+    {
+      "date": "2024-05-15",
+      "emaxis_nav": 15333.02,
+      "ifree_nav": 23099.29,
+      "schd_close": 77.69,
+      "spy_close": 512.46,
+      "qqq_close": 330.98,
+      "gld_close": 186.27,
+      "kospi_close": 2301.34
+    },
+    {
+      "date": "2024-05-16",
+      "emaxis_nav": 15483.52,
+      "ifree_nav": 23259.9,
+      "schd_close": 77.62,
+      "spy_close": 518.59,
+      "qqq_close": 330.02,
+      "gld_close": 185.6,
+      "kospi_close": 2294.71
+    },
+    {
+      "date": "2024-05-17",
+      "emaxis_nav": 15479.82,
+      "ifree_nav": 23188.67,
+      "schd_close": 76.44,
+      "spy_close": 522.85,
+      "qqq_close": 330.43,
+      "gld_close": 186.15,
+      "kospi_close": 2272.97
+    },
+    {
+      "date": "2024-05-20",
+      "emaxis_nav": 15721.69,
+      "ifree_nav": 23165.44,
+      "schd_close": 76.33,
+      "spy_close": 522.86,
+      "qqq_close": 327.09,
+      "gld_close": 188.41,
+      "kospi_close": 2255.17
+    }
+  ]
+}
